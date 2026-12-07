@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-PLAYLIST_ID = os.getenv("PLAYLIST_ID")
+PLAYLIST_IDS = [pid.strip() for pid in os.getenv("PLAYLIST_IDS", "").split(",") if pid.strip()]
 CLIENT_ID = os.getenv("CLIENT_ID")
 AUTH = os.getenv("AUTH")
 
@@ -50,7 +50,21 @@ def favicon():
 
 @app.route('/')
 def home():
-    return render_template('index.html', playlist_id=PLAYLIST_ID)
+    return render_template('index.html', playlist_ids=PLAYLIST_IDS)
+
+@app.route('/playlist_info/<playlist_id>', methods=['GET'])
+def get_playlist_info(playlist_id):
+    url = f"https://api-v2.soundcloud.com/playlists/{playlist_id}?client_id={CLIENT_ID}"
+    headers = {'Authorization': AUTH}
+    response = requests.get(url, headers=headers)
+    if response.status_code != 200:
+        return jsonify({"id": playlist_id, "title": playlist_id})
+    data = response.json()
+    return jsonify({
+        "id": playlist_id,
+        "title": data.get("title", playlist_id),
+        "track_count": len(data.get("tracks", []))
+    })
 
 @app.route('/track/<track_id>', methods=['GET'])
 def get_track_title(track_id):
