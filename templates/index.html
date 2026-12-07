@@ -33,32 +33,32 @@
     .ghost {
       font-family: 'Pixelify Sans', sans-serif;
       color: #00f7ff;
-      opacity: 0.28;
-      text-shadow: 0 0 4px #00f7ff;
+      opacity: 0.14;
+      text-shadow: 0 0 2px #00f7ff;
       transition: opacity 0.3s;
       user-select: none;
     }
-    .ghost:hover { opacity: 0.75; }
+    .ghost:hover { opacity: 0.45; }
 
     /* 음량: 도트 계단 바 */
     .vol {
       display: flex;
       align-items: flex-end;
       gap: 2px;
-      opacity: 0.35;
+      opacity: 0.18;
       transition: opacity 0.3s;
       cursor: pointer;
       touch-action: none;
       padding: 4px;
     }
-    .vol:hover, .vol.dragging { opacity: 0.8; }
+    .vol:hover, .vol.dragging { opacity: 0.5; }
     .vol .px {
       width: 4px;
-      background: rgba(0, 247, 255, 0.15);
+      background: rgba(0, 247, 255, 0.12);
     }
     .vol .px.on {
       background: #00f7ff;
-      box-shadow: 0 0 3px #00f7ff;
+      box-shadow: 0 0 2px #00f7ff;
     }
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
